@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Peau | Science-Backed Skincare</title>
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --surface: #ffffff;
+      --ink: #2a2624;
+      --muted: #6f6762;
+      --accent: #b08a6a;
+      --accent-dark: #8f6c50;
+      --line: #e9e2dc;
+      --soft: #f3ece6;
+      --success: #2e7d5b;
+      --error: #b3261e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1232px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAVIGATION */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(250,247,244,0.92);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
+    .logo { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; letter-spacing: 0.3px; }
+    .nav-links { display: flex; gap: 32px; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #000; }
+    .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(176,138,106,0.3); }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-block { width: 100%; }
+
+    /* HERO */
+    .hero { padding: 64px 0 80px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--accent-dark); background: var(--soft);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 20px; }
+    .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: 52px; line-height: 1.12;
+      font-weight: 500; margin-bottom: 20px; }
+    .hero p.lead { font-size: 18px; color: var(--muted); margin-bottom: 32px; max-width: 560px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    .hero-checks { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--muted); }
+    .hero-checks li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 10px; }
+
+    .dashboard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px; box-shadow: 0 30px 60px rgba(42,38,36,0.08); }
+    .dash-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+    .dash-header small { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .dash-header h3 { font-family: Georgia, serif; font-size: 22px; font-weight: 500; margin-top: 4px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--soft);
+      display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--accent-dark); }
+    .progress-wrap { background: var(--soft); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; }
+    .progress-bar { height: 8px; background: #e3d6cb; border-radius: 999px; overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; width: 84%; background: var(--accent); border-radius: 999px; }
+    .checklists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .checklist { border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; }
+    .checklist h4 { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .checklist ul { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
+    .checklist li::before { content: "•"; color: var(--accent); margin-right: 8px; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .product { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+    .product-img { height: 64px; background: linear-gradient(135deg, #efe3d8, #e0cdbd); }
+    .product p { padding: 8px 10px 2px; font-weight: 600; }
+    .product small { display: block; padding: 0 10px 10px; color: var(--muted); }
+
+    /* FEATURES */
+    .section { padding: 96px 0; }
+    .section-head { text-align: center; max-width: 672px; margin: 0 auto 64px; }
+    .section-head .eyebrow { margin-bottom: 16px; }
+    .section-head h2 { font-family: Georgia, serif; font-size: 42px; font-weight: 500; line-height: 1.2; }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px 28px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(42,38,36,0.08); }
+    .icon-box { width: 48px; height: 48px; border-radius: 12px; background: var(--soft);
+      display: grid; place-items: center; color: var(--accent-dark); font-size: 22px; margin-bottom: 24px; }
+    .feature h3 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+    .feature p { color: var(--muted); font-size: 15px; }
+
+    /* LEAD FORM */
+    .profile { background: var(--soft); }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .profile-copy .eyebrow { margin-bottom: 16px; }
+    .profile-copy h2 { font-family: Georgia, serif; font-size: 42px; font-weight: 500; line-height: 1.2; margin-bottom: 20px; }
+    .profile-copy > p { color: var(--muted); font-size: 17px; margin-bottom: 32px; }
+    .profile-points { display: flex; flex-direction: column; gap: 16px; }
+    .profile-point { display: flex; align-items: center; gap: 14px; font-size: 16px; }
+    .profile-point .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--surface);
+      border: 1px solid var(--line); display: grid; place-items: center; font-size: 14px;
+      color: var(--accent-dark); flex-shrink: 0; }
+    .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 40px; box-shadow: 0 24px 50px rgba(42,38,36,0.07); }
+    .form-card h3 { font-family: Georgia, serif; font-size: 26px; font-weight: 500; margin-bottom: 24px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .field input { width: 100%; height: 49px; padding: 0 17px; border: 1px solid var(--line);
+      border-radius: 10px; font-size: 15px; font-family: inherit; background: #fff; color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .field input::placeholder { color: #aaa09a; }
+    .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(176,138,106,0.15); }
+    .form-card .btn-primary { margin-top: 8px; height: 52px; }
+    .form-card .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-status { margin-top: 16px; font-size: 14px; min-height: 20px; text-align: center; }
+    .form-status.success { color: var(--success); }
+    .form-status.error { color: var(--error); }
+
+    /* ₹1 AUDIT */
+    .audit { background: var(--surface); }
+    .audit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+    .audit-copy .eyebrow { margin-bottom: 16px; }
+    .audit-copy h2 { font-family: Georgia, serif; font-size: 42px; font-weight: 500; line-height: 1.2; margin-bottom: 20px; }
+    .audit-copy > p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+    .audit-list { list-style: none; display: flex; flex-direction: column; gap: 14px; color: var(--muted); font-size: 15px; }
+    .audit-list li { display: flex; gap: 12px; align-items: flex-start; }
+    .audit-list li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+    .audit-card { background: var(--bg); border: 1px solid var(--line); border-radius: 20px;
+      padding: 40px 32px; text-align: center; }
+    .price-tag { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; }
+    .price { font-family: Georgia, serif; font-size: 64px; font-weight: 500; line-height: 1; margin-bottom: 8px; }
+    .price small { font-size: 18px; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+    .audit-card p.note { font-size: 14px; color: var(--muted); margin: 16px 0 28px; }
+    .audit-card .btn-accent { width: 100%; height: 56px; font-size: 16px; }
+
+    /* REVIEWS */
+    .stars { color: var(--accent); letter-spacing: 3px; font-size: 16px; margin-bottom: 16px; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .review blockquote { font-size: 16px; line-height: 1.65; margin-bottom: 28px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; }
+    .reviewer .avatar { width: 40px; height: 40px; }
+    .reviewer strong { display: block; font-size: 15px; }
+    .reviewer span { font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq { background: var(--soft); }
+    .faq-list { max-width: 848px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 28px; background: none; border: none; font-family: inherit; font-size: 17px;
+      font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; }
+    .faq-icon { font-size: 22px; color: var(--accent); transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+      padding: 0 28px; color: var(--muted); font-size: 15px; }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 24px; }
+
+    /* FINAL CTA */
+    .final-cta { padding: 96px 0; text-align: center; }
+    .final-cta h2 { font-family: Georgia, serif; font-size: 44px; font-weight: 500; margin-bottom: 20px; }
+    .final-cta p { color: var(--muted); font-size: 17px; max-width: 520px; margin: 0 auto 36px; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--line); padding: 48px 0; background: var(--surface); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-brand p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .footer-links, .footer-social { display: flex; gap: 24px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .footer-links a:hover, .footer-social a:hover { color: var(--ink); }
+    .copyright { width: 100%; font-size: 13px; color: var(--muted); text-align: center;
+      padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+      .hero-grid, .profile-grid, .audit-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero h1 { font-size: 44px; }
+      .section-head h2, .profile-copy h2, .audit-copy h2 { font-size: 36px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-inner { height: 70px; }
+      .section { padding: 72px 0; }
+      .hero { padding: 40px 0 56px; }
+      .hero h1 { font-size: 36px; }
+      .section-head { margin-bottom: 40px; }
+      .section-head h2, .profile-copy h2, .audit-copy h2, .final-cta h2 { font-size: 30px; }
+      .features { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 22px; }
+      .checklists { grid-template-columns: 1fr; }
+      .price { font-size: 52px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      .hero h1 { font-size: 30px; }
+      .hero-ctas .btn { width: 100%; }
+      .nav-actions .btn { padding: 10px 16px; font-size: 14px; }
+      .products { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">My Peau</a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#profile">Skin Profile</a>
+        <a href="#audit">Routine Check</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#profile" class="btn btn-outline">Log In</a>
+        <a href="#profile" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Personalized Skin Intelligence</span>
+          <h1>Your Skin Deserves More Than Just a Routine.</h1>
+          <p class="lead">Experience intelligent, science-backed skincare formulation and daily tracking designed uniquely for your physiological barrier and lifestyle.</p>
+          <div class="hero-ctas">
+            <a href="#profile" class="btn btn-primary">Build My Skin Profile &rarr;</a>
+            <a href="#audit" class="btn btn-outline">Check My Routine for ₹1</a>
+          </div>
+          <ul class="hero-checks">
+            <li>Ingredient clash detection built in</li>
+            <li>Daily AM and PM ritual checklists</li>
+            <li>Product expiry and opened-product tracking</li>
+          </ul>
+        </div>
+
+        <div class="dashboard" aria-label="Dashboard preview">
+          <div class="dash-header">
+            <div>
+              <small>Good morning</small>
+              <h3>Your Skin Journey</h3>
+            </div>
+            <div class="avatar">EM</div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-top"><span>Weekly routine progress</span><strong>84%</strong></div>
+            <div class="progress-bar"><span></span></div>
+          </div>
+          <div class="checklists">
+            <div class="checklist">
+              <h4>AM Ritual (3/4)</h4>
+              <ul><li>Cleanse</li><li>Vitamin C serum</li><li>Moisturize</li></ul>
+            </div>
+            <div class="checklist">
+              <h4>Ingredient Shield</h4>
+              <ul><li>No retinol + AHA clash</li><li>Layering order verified</li></ul>
+            </div>
+          </div>
+          <div class="products">
+            <div class="product"><div class="product-img"></div><p>Vitamin C Serum</p><small>Opens in 12 days</small></div>
+            <div class="product"><div class="product-img"></div><p>Barrier Cream</p><small>Restock soon</small></div>
+            <div class="product"><div class="product-img"></div><p>Gentle Cleanser</p><small>Good for 90 days</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why My Peau</span>
+          <h2>Everything your routine needs, in one place</h2>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="icon-box">&#9633;</div>
+            <h3>Your Products Organized</h3>
+            <p>Catalog your current shelf, track expiration dates, and monitor opened product lifespans effortlessly.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box">&#10003;</div>
+            <h3>Daily Routine Tracking</h3>
+            <p>Stay consistent with morning and evening custom checklists adapted to seasonal changes.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box">&#9889;</div>
+            <h3>Ingredient Intelligence</h3>
+            <p>Instant compatibility analysis preventing harmful active clashes like Retinol with high-strength AHAs.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box">&#9825;</div>
+            <h3>Track Your Skin Journey</h3>
+            <p>Log daily texture changes, hydration levels, and barrier recovery with secure private photo journals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEAD FORM / SKIN PROFILE -->
+    <section class="section profile" id="profile">
+      <div class="container profile-grid">
+        <div class="profile-copy">
+          <span class="eyebrow">Personalized Assessment</span>
+          <h2>Let's Get to Know Your Skin!</h2>
+          <p>Every complexion is entirely unique. Tell us about your goals and sensitivities so our algorithmic engine can curate your precise ritual blueprint.</p>
+          <div class="profile-points">
+            <div class="profile-point"><span class="dot">1</span> Share your name and contact details</div>
+            <div class="profile-point"><span class="dot">2</span> Our engine builds your ritual blueprint</div>
+            <div class="profile-point"><span class="dot">3</span> Start tracking your routine daily</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Create Your Skin Profile</h3>
+          <form id="leadForm" novalidate>
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Elena Rostova" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="elena@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" autocomplete="tel" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Create My Skin Profile</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ₹1 AI SKINCARE ROUTINE CHECK -->
+    <section class="section audit" id="audit">
+      <div class="container audit-grid">
+        <div class="audit-copy">
+          <span class="eyebrow">Limited Offer</span>
+          <h2>Not Sure If Your Skincare Routine Is Right for You?</h2>
+          <p>Submit your current product lineup and let our advanced algorithmic scanner test for ingredient clashes, optimal pH buffering, and layer sequencing.</p>
+          <ul class="audit-list">
+            <li>Detects ingredient clashes across your products</li>
+            <li>Checks pH buffering and layering sequence</li>
+            <li>Personalized recommendations for your routine</li>
+          </ul>
+        </div>
+        <div class="audit-card">
+          <div class="price-tag">Routine Check</div>
+          <div class="price">₹1<small>₹499</small></div>
+          <p class="note">One-time AI skincare routine audit</p>
+          <a href="https://payments-test.cashfree.com/links?code=Ibeji72nbnog_xV22" target="_blank" rel="noopener" class="btn btn-accent">Get Free Audit for ₹1</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Loved by people who care about their skin</h2>
+        </div>
+        <div class="reviews">
+          <div class="review">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>"My Peau flagged that my vitamin C was clashing with my evening exfoliant. Fixing that single routine step completely cleared my persistent redness in under two weeks."</blockquote>
+            </div>
+            <div class="reviewer"><div class="avatar">AR</div><div><strong>Aanya R.</strong><span>Verified user</span></div></div>
+          </div>
+          <div class="review">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>"The product shelf tracker is a game changer. I finally know when my opened serums expire and when I need to restock my favorite barrier cream."</blockquote>
+            </div>
+            <div class="reviewer"><div class="avatar">PS</div><div><strong>Priya S.</strong><span>Verified user</span></div></div>
+          </div>
+          <div class="review">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>"Minimalist, elegant, and scientifically accurate. The daily checklist keeps me accountable without feeling overwhelmed by a 10-step routine."</blockquote>
+            </div>
+            <div class="reviewer"><div class="avatar">MK</div><div><strong>Meera K.</strong><span>Verified user</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button">How does the ingredient clash check work? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">You list the products in your routine, and our scanner checks them against known ingredient interactions, such as retinol with strong AHAs, and suggests a safer order.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">What is the ₹1 Routine Check? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">A one-time AI audit of your current skincare lineup for a symbolic ₹1 payment. It is designed to help you spot conflicts and gaps before you spend more.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Is my skin data kept private? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Yes. Your photo journal and routine details are for your personal use. Only the contact details you submit in the profile form are stored, for follow-up.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Can I track more than one routine? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Your morning and evening checklists adapt to seasonal changes, so you can keep one consistent routine that evolves with your skin.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Your Skincare Journey Starts Here.</h2>
+        <p>Build your personalized ritual blueprint in minutes and track every step with confidence.</p>
+        <a href="#profile" class="btn btn-primary">Create My Skin Profile &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="logo">My Peau</a>
+          <p>Science-backed skincare, personalized for you.</p>
+        </div>
+        <nav class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#">Privacy</a>
+        </nav>
+        <nav class="footer-social">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Contact</a>
+        </nav>
+      </div>
+      <div class="copyright">&copy; 2026 My Peau. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Apps Script Web app URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFPpuhqtdDu5MUPdvNOXTffwWWsklsW4q-JBuOVCRUsTzz6F33SGqdDB4tYo2d6CQS/exec";
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function setStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = "form-status " + (type || "");
+    }
+
+    function showSuccess() {
+      setStatus("Thank you! Your skin profile request has been received.", "success");
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Create My Skin Profile";
+    }
+
+    function showError() {
+      setStatus("Something went wrong. Please try again.", "error");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Create My Skin Profile";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        setStatus("Please fill in name, email and phone.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      setStatus("", "");
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+
+</body>
+</html>
